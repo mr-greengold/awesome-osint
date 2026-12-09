@@ -2,32 +2,48 @@ name: Sync fork with upstream
 
 on:
   schedule:
-    # Every 6 hours, every day (UTC)
+    # Every 4 hours, every day (UTC)
     # This upstream repo is very active (near-daily commits), frequent
     # syncing keeps the fork close to upstream at all times
     - cron: "5 */4 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    timeout-minutes: 15
     steps:
-      - name: Sync upstream
+      - name: Sync upstream (rebase, no hard reset)
         env:
-          GH_TOKEN: ${{ secrets.SYNC_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          set -euo pipefail
           echo "Attempting fast-forward sync..."
-          if ! gh repo sync ${{ github.repository }} -b master; then
-            echo "Fast-forward failed (diverged fork?), performing hard reset..."
-            git clone "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" repo
-            cd repo
-            git remote add upstream https://github.com/jivoi/awesome-osint.git
-            git fetch upstream master
-            git checkout master
-            git reset --hard upstream/master
-            git push origin master --force
-          else
+          # Fast-forward only works if the fork has no commits of its own on master.
+          if gh repo sync ${{ github.repository }} -b master; then
             echo "Fast-forward sync completed."
+            exit 0
           fi
+          echo "Fast-forward failed (diverged fork?), rebasing fork commits on upstream..."
+          git clone "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" repo
+          cd repo
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/jivoi/awesome-osint.git
+          git fetch upstream master
+          git checkout master
+          # Rebase the fork's own commits on top of upstream/master:
+          # fork-only files (this workflow included) are preserved, not deleted.
+          if ! git rebase upstream/master; then
+            echo "::error::Rebase failed: conflict on a file changed by both the fork and upstream. Resolve manually."
+            exit 1
+          fi
+          git push origin master --force-with-lease
+          echo "Rebase sync completed."
