@@ -234,6 +234,7 @@ algorithms, knowledgebase and AI technology.
 * [packet.guru](https://packet.guru/) - Browser-fingerprint and connection-trust audit: WebRTC/DNS leak tests, JA4/JA3 TLS and passive TCP/IP fingerprints, ECH state, and IP reputation (VPN, proxy, datacenter, Tor), returning two independent 0–100 Privacy & Trust scores. No signup, runs client-side.
 * [Shadowserver](https://dashboard.shadowserver.org/) - Dashboard with global statistics on cyber threats collected by the Shadowserver Foundation.
 * [Shodan](https://www.shodan.io/) - Shodan is a search engine for the IOT(Internet of Things) that allows you to search variety of servers that are connected to the internet using various searching filters.
+* [Vulmon Recon](https://recon.vulmon.com/) - External attack surface management that maps an organization's domains, IPs, ports, websites and certificates and flags the CVEs, misconfigurations and expiring certificates attackers find first. Free self-hosted edition available.
 * [WIPO](https://www3.wipo.int/branddb/en/)
 * [Wpscan](https://wpscan.com) - Scan your WordPress site and get an instant report on its security.
 * [YARAif](https://yaraify.abuse.ch/scan/) - Collaborative YARA engine providing open threat intelligence through file pattern matching.
@@ -836,6 +837,7 @@ algorithms, knowledgebase and AI technology.
 * [GoodFirms](https://www.goodfirms.co/)
 * [govint](https://github.com/NPCmillionaire/govint) - Free CLI that searches U.S. government records (SEC EDGAR, sanctions lists, USAspending, GLEIF, FEC, SAM.gov, FARA and more) for a company or person, links the results, and writes a sourced dossier.
 * [GuideStar](https://www.guidestar.org)
+* [Hong Kong Corporate Search (86hc.com)](https://www.86hc.com/en/) - Daily-updated search for 3.94M+ live and dissolved Hong Kong corporations (Cap. 622), 8-digit Business Registration Numbers (BRN), 32 statutory regulatory licensing registries (SFC, HKMA, TCSP, MSO), and High Court litigation records.
 * [Hoovers](https://www.hoovers.com)
 * [Inc. 5000](https://www.inc.com/inc5000)
 * [Judyrecords](https://www.judyrecords.com/) - Free. Nationwide search of 400 million+ United States court cases.
@@ -1609,6 +1611,7 @@ algorithms, knowledgebase and AI technology.
 * [aadinternals](https://aadinternals.com/osint) - Provides tools and insights for advanced analysis and security testing of Azure Active Directory (AAD) and Microsoft 365.
 * [ArkhamMirror](https://github.com/mantisfury/ArkhamMirror) - Local-first AI document intelligence with offline RAG, contradiction detection, knowledge graphs, and vision AI table extraction.
 * [Barcode Reader](https://online-barcode-reader.inliteresearch.com) - Decode barcodes in C#, VB, Java, C\C++, Delphi, PHP and other languages.
+* [BasedRecon](https://github.com/iblamemateus/basedrecon) - Modular Ruby OSINT toolkit with 16 modules for individual and corporate recon, network discovery and file metadata forensics, with a visual HUD and a Metasploit-style console.
 * [BeVigil-CLI](https://github.com/Bevigil/BeVigil-OSINT-CLI) - A unified command line interface and python library for using BeVigil OSINT API to search for assets such as subdomains, URLs, applications indexed from mobile applications.
 * [btc-toolkit](https://github.com/devdavidejesus/btc-toolkit) - Command line tool to read Bitcoin on-chain data: decode OP_RETURN messages and inscriptions, inspect addresses and transactions, and verify a transaction against its block's Merkle proof.
 * [Cyberbro](https://github.com/stanfrbd/cyberbro) - A self-hosted application, available as a Dockerized, for effortless searching and reputation checking of observables. Extracts IoCs from raw input and check their reputation using multiple services.
